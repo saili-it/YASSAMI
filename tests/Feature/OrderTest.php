@@ -157,6 +157,21 @@ class OrderTest extends TestCase
         $this->get(route('orders.confirmation'))->assertSee('À confirmer avec vous')->assertSee('et les frais de livraison');
     }
 
+    public function test_purchase_event_is_sent_on_the_confirmation_page_in_production(): void
+    {
+        config(['yassami.meta_pixel_id' => '2556767548178043', 'yassami.delivery_fee' => '35']);
+
+        $this->postJson(route('orders.store'), $this->payload())->assertCreated();
+
+        // Passage en « production » après la commande (en production, le CSRF n'est plus ignoré par les tests).
+        $this->app['env'] = 'production';
+
+        $this->get(route('orders.confirmation'))->assertOk()
+            ->assertSee("fbq('track', 'Purchase'", false)
+            ->assertSee("{ eventID: 'YS-000001' }", false)
+            ->assertSee('yassami.pixel.purchase.', false);
+    }
+
     public function test_ordering_works_without_any_whatsapp_number(): void
     {
         config(['yassami.whatsapp_number' => '']);

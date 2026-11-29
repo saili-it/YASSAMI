@@ -104,6 +104,29 @@
                 </div>
             </section>
 
+            {{-- Suivi publicitaire --}}
+            <section class="bg-white p-5 ring-1 ring-line sm:p-6">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-semibold uppercase tracking-[0.08em]">Meta Pixel (Facebook / Instagram)</h2>
+                        <p class="mt-1 text-xs text-muted">Mesure les visites et les commandes venant de vos publicités Meta.</p>
+                    </div>
+                    @if ($values['meta_pixel_id'])
+                        <span class="inline-flex items-center gap-1.5 bg-success/10 px-2.5 py-1 text-xs font-semibold text-success"><x-icon name="check" class="size-3.5" /> Actif</span>
+                    @else
+                        <span class="inline-flex items-center gap-1.5 bg-bone px-2.5 py-1 text-xs font-semibold text-muted">Désactivé</span>
+                    @endif
+                </div>
+                <div class="mt-5 max-w-sm">
+                    <label for="meta_pixel_id" class="field-label">Identifiant du pixel</label>
+                    <input id="meta_pixel_id" name="meta_pixel_id" type="text" inputmode="numeric" maxlength="20"
+                           value="{{ old('meta_pixel_id', $values['meta_pixel_id']) }}" placeholder="Ex. 2556767548178043"
+                           @class(['field', 'field-invalid' => $errors->has('meta_pixel_id')])>
+                    @error('meta_pixel_id')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <p class="mt-3 text-xs text-muted">Événements envoyés : PageView, ViewContent (fiche produit), AddToCart, InitiateCheckout et Purchase (montant en DH). Laissez vide pour désactiver le suivi.</p>
+            </section>
+
             {{-- Réseaux sociaux --}}
             <section class="bg-white p-5 ring-1 ring-line sm:p-6">
                 <h2 class="text-sm font-semibold uppercase tracking-[0.08em]">Réseaux sociaux</h2>

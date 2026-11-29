@@ -66,6 +66,33 @@ class StorefrontTest extends TestCase
             ->assertSee('Rupture de stock');
     }
 
+    public function test_meta_pixel_is_loaded_only_in_production(): void
+    {
+        $product = $this->product('Legging Alpha', 300);
+        config(['yassami.meta_pixel_id' => '2556767548178043']);
+
+        // Développement / tests : jamais chargé (pas de statistiques faussées).
+        $this->get('/')->assertOk()->assertDontSee('connect.facebook.net', false);
+
+        $this->app['env'] = 'production';
+
+        $this->get('/')->assertOk()
+            ->assertSee("fbq('init', '2556767548178043')", false)
+            ->assertSee("fbq('track', 'PageView')", false)
+            ->assertSee('facebook.com/tr?id=2556767548178043&amp;ev=PageView&amp;noscript=1', false);
+
+        $this->get(route('products.show', $product))->assertOk()
+            ->assertSee("fbq('track', 'ViewContent'", false)
+            ->assertSee('content_ids', false);
+
+        // Jamais dans l'administration.
+        $this->get(route('admin.login'))->assertOk()->assertDontSee('connect.facebook.net', false);
+
+        // Identifiant vidé dans Paramètres = suivi désactivé.
+        config(['yassami.meta_pixel_id' => null]);
+        $this->get('/')->assertOk()->assertDontSee('connect.facebook.net', false);
+    }
+
     public function test_floating_whatsapp_button(): void
     {
         $product = $this->product('Legging Alpha', 300);

@@ -5,6 +5,8 @@
  * tout (prix, stock, variantes) au moment de la commande.
  */
 
+import { track } from './tracking';
+
 const STORAGE_KEY = 'yassami.cart.v1';
 const MAX_QTY = 10; // doit rester égal à config('yassami.max_quantity_per_line')
 
@@ -97,6 +99,12 @@ export default function cartStore() {
 
             this.persist();
             this.notify(`${product.name} ajouté au panier`);
+            track('AddToCart', {
+                content_ids: [String(product.productId)],
+                content_name: product.name,
+                contents: [{ id: String(product.productId), quantity }],
+                value: product.price * quantity,
+            });
             if (openDrawer) this.drawerOpen = true;
         },
 

@@ -63,7 +63,8 @@ Custom Blade UI in the brand style (decision 2026-11-10: **custom, not Filament*
 - Uploaded images are resized to 1600 px max, EXIF-rotated and converted to WebP (`App\Services\ImageStorage`). Files are stored at `storage/app/public/products/{id}/` and `categories/`. Deleting a product or image deletes the files.
 - Destructive actions always go through a confirmation dialog (`<x-admin.confirm-delete>`).
 - **Floating WhatsApp button** (`<x-whatsapp-float>`, in `layouts/app` only, never in the admin; added 2026-11-21): square `bg-whatsapp` button bottom-right (z-45, below the menu/drawer, hidden while they are open), shown only when the WhatsApp number is set in Paramètres. Prefilled message: generic by default; on product pages, the layout prop `whatsapp-message` carries the product name, SKU and URL.
-- Settings (`/admin/parametres`, added 2026-11-11): **delivery fee** (fixed price for all of Morocco, accepts `35`, `35,50`, `35 DH`; 0 = free; empty = to confirm), WhatsApp contact number (optional, only for the footer "Nous écrire sur WhatsApp" link since 2026-11-18), contact phone/email/address, Instagram/Facebook/TikTok URLs. The WhatsApp number accepts any Moroccan format and is normalized to `212XXXXXXXXX`; the page has a "Tester" link.
+- **Meta Pixel** (added 2026-11-28): ID in `config('yassami.meta_pixel_id')` (default `2556767548178043`, supplied by the client; editable/clearable in Paramètres, digits only). `App\Support\MetaPixel::id()` returns it **only in production** (dev and tests never send events), storefront layout only, never the admin. Base code in `layouts/partials/meta-pixel.blade.php` (PageView). E-commerce events, all with `currency: MAD` and product **ids** as `content_ids`: `ViewContent` (product page, inline), `AddToCart` (`cart.js` → `resources/js/tracking.js`), `InitiateCheckout` (`checkout-form.js`, once per form), `Purchase` (confirmation page, value = order total, `eventID` = order reference, sent once per order via `localStorage`). `track()` is a no-op when `fbq` is absent.
+- Settings (`/admin/parametres`, added 2026-11-11): **Meta Pixel ID**, **delivery fee** (fixed price for all of Morocco, accepts `35`, `35,50`, `35 DH`; 0 = free; empty = to confirm), WhatsApp contact number (optional, only for the footer "Nous écrire sur WhatsApp" link since 2026-11-18), contact phone/email/address, Instagram/Facebook/TikTok URLs. The WhatsApp number accepts any Moroccan format and is normalized to `212XXXXXXXXX`; the page has a "Tester" link.
 
 ### Business information — NEVER invent
 WhatsApp number, phone, email, address, social accounts, delivery fees/delays, return policy, real prices.
@@ -195,7 +196,7 @@ app/
   Http/Requests/           StoreOrderRequest · Admin/{LoginRequest, OrderRequest, CategoryRequest, ProductRequest, SettingsRequest}
   Models/                  Category, Product, ProductImage, Order, OrderItem, Setting, User (is_admin, default false)
   Services/                OrderService, ImageStorage (resize/WebP), ProductImageService (sync photos), SiteSettings
-  Support/                 Money (MAD formatting + mad() helper), Slug (unique slugs), Phone (Moroccan numbers), Delivery (fixed delivery fee + label)
+  Support/                 Money (MAD formatting + mad() helper), Slug (unique slugs), Phone (Moroccan numbers), Delivery (fixed delivery fee + label), MetaPixel (production-only pixel ID)
 lang/fr/                   validation.php, auth.php, pagination.php
 config/yassami.php         ALL business settings (single source of truth)
 database/

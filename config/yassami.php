@@ -30,6 +30,11 @@ return [
     // Valeur initiale seulement : se règle dans /admin/parametres (App\Support\Delivery).
     'delivery_fee' => env('YASSAMI_DELIVERY_FEE'),
 
+    // Meta Pixel (publicités Facebook / Instagram). Identifiant public fourni par le client
+    // le 2026-11-28 ; modifiable ou désactivable dans /admin/parametres (vide = désactivé).
+    // Chargé UNIQUEMENT en production, pour ne pas fausser les statistiques avec les tests.
+    'meta_pixel_id' => env('YASSAMI_META_PIXEL_ID', '2556767548178043'),
+
     'social' => array_filter([
         'instagram' => env('YASSAMI_INSTAGRAM_URL'),
         'facebook' => env('YASSAMI_FACEBOOK_URL'),

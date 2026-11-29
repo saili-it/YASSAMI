@@ -25,6 +25,7 @@ class SiteSettings
         'instagram_url' => 'yassami.social.instagram',
         'facebook_url' => 'yassami.social.facebook',
         'tiktok_url' => 'yassami.social.tiktok',
+        'meta_pixel_id' => 'yassami.meta_pixel_id',
     ];
 
     private bool $applied = false;

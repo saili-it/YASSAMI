@@ -41,8 +41,17 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
+
+    @php $metaPixelId = \App\Support\MetaPixel::id(); @endphp
+    @if ($metaPixelId)
+        @include('layouts.partials.meta-pixel', ['pixelId' => $metaPixelId])
+    @endif
 </head>
 <body class="flex min-h-svh flex-col" x-data="{ menuOpen: false }" :class="{ 'overflow-hidden': menuOpen || $store.cart.drawerOpen }">
+    @if ($metaPixelId)
+        <noscript><img height="1" width="1" style="display:none" alt=""
+             src="https://www.facebook.com/tr?id={{ $metaPixelId }}&amp;ev=PageView&amp;noscript=1"></noscript>
+    @endif
     <a href="#contenu" class="sr-only z-[100] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:left-2 focus:top-2">Aller au contenu</a>
 
     @include('layouts.partials.header')

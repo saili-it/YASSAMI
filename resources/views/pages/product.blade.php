@@ -32,6 +32,21 @@
 <x-layouts.app :title="$product->name" :description="Str::limit(strip_tags((string) $product->description), 155)"
                :canonical="route('products.show', $product)" :image="$product->primary_image_url"
                :whatsapp-message="'Bonjour, je suis intéressé(e) par « '.$product->name.' » (réf. '.$product->sku.') : '.route('products.show', $product)">
+    @if (\App\Support\MetaPixel::enabled())
+        @push('scripts')
+            <script>
+                window.fbq && fbq('track', 'ViewContent', @js([
+                    'content_ids' => [(string) $product->id],
+                    'content_type' => 'product',
+                    'content_name' => $product->name,
+                    'content_category' => $product->category->name,
+                    'value' => (float) $product->effective_price,
+                    'currency' => 'MAD',
+                ]));
+            </script>
+        @endpush
+    @endif
+
     @push('head')
         <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     @endpush

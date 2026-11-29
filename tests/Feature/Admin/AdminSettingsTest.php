@@ -108,6 +108,22 @@ class AdminSettingsTest extends TestCase
             ->assertSee('<meta name="yassami-delivery-fee" content="">', false);
     }
 
+    public function test_meta_pixel_id_is_validated_and_can_be_disabled(): void
+    {
+        foreach (['abc', '12345', "123456789'); alert(1);//"] as $value) {
+            $this->actingAsAdmin()->put(route('admin.settings.update'), $this->payload(['meta_pixel_id' => $value]))
+                ->assertSessionHasErrors('meta_pixel_id');
+        }
+
+        $this->put(route('admin.settings.update'), $this->payload(['meta_pixel_id' => ' 2556767548178043 ']))->assertSessionHasNoErrors();
+        $this->assertSame('2556767548178043', Setting::where('key', 'meta_pixel_id')->value('value'));
+        $this->get(route('admin.settings.edit'))->assertSee('Actif');
+
+        $this->put(route('admin.settings.update'), $this->payload(['meta_pixel_id' => '']))->assertSessionHasNoErrors();
+        $this->assertNull(config('yassami.meta_pixel_id'));
+        $this->get(route('admin.settings.edit'))->assertSee('Désactivé');
+    }
+
     public function test_invalid_delivery_fee_is_rejected(): void
     {
         foreach (['-5', 'abc', '100000'] as $value) {

@@ -14,7 +14,7 @@ class SettingsRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $trimmed = collect(['contact_phone', 'contact_email', 'contact_address', 'instagram_url', 'facebook_url', 'tiktok_url'])
+        $trimmed = collect(['contact_phone', 'contact_email', 'contact_address', 'instagram_url', 'facebook_url', 'tiktok_url', 'meta_pixel_id'])
             ->mapWithKeys(fn (string $key) => [$key => trim((string) $this->input($key)) ?: null])
             ->all();
 
@@ -39,6 +39,8 @@ class SettingsRequest extends FormRequest
             'instagram_url' => ['nullable', 'url:https', 'max:255'],
             'facebook_url' => ['nullable', 'url:https', 'max:255'],
             'tiktok_url' => ['nullable', 'url:https', 'max:255'],
+            // Identifiant Meta Pixel : uniquement des chiffres (injecté dans un script, jamais de texte libre).
+            'meta_pixel_id' => ['nullable', 'regex:/^\d{8,20}$/'],
         ];
     }
 
@@ -48,6 +50,7 @@ class SettingsRequest extends FormRequest
             'whatsapp_number.regex' => 'Numéro WhatsApp marocain invalide. Exemples acceptés : 06 12 34 56 78 ou +212 6 12 34 56 78.',
             'contact_phone.regex' => 'Le téléphone ne peut contenir que des chiffres, des espaces et les caractères + ( ) . -',
             '*.url' => 'Saisissez une adresse complète commençant par https://',
+            'meta_pixel_id.regex' => 'L’identifiant Meta Pixel ne contient que des chiffres (ex. 2556767548178043).',
         ];
     }
 
@@ -62,6 +65,7 @@ class SettingsRequest extends FormRequest
             'instagram_url' => 'lien Instagram',
             'facebook_url' => 'lien Facebook',
             'tiktok_url' => 'lien TikTok',
+            'meta_pixel_id' => 'identifiant Meta Pixel',
         ];
     }
 }

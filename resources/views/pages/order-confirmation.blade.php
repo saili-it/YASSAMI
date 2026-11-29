@@ -2,6 +2,26 @@
     <meta name="robots" content="noindex, nofollow">
 @endpush
 
+@if (\App\Support\MetaPixel::enabled())
+    {{-- Purchase : une seule fois par commande (mémorisé dans le navigateur ; eventID = référence pour la déduplication Meta). --}}
+    @push('scripts')
+        <script>
+            (function () {
+                var key = 'yassami.pixel.purchase.' + @js($order->reference);
+                try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+                window.fbq && fbq('track', 'Purchase', @js([
+                    'value' => (float) $order->total,
+                    'currency' => 'MAD',
+                    'content_type' => 'product',
+                    'content_ids' => $order->items->map(fn ($i) => (string) $i->product_id)->filter()->values(),
+                    'contents' => $order->items->map(fn ($i) => ['id' => (string) $i->product_id, 'quantity' => $i->quantity, 'item_price' => (float) $i->unit_price])->values(),
+                    'num_items' => $order->items_count,
+                ]), { eventID: @js($order->reference) });
+            })();
+        </script>
+    @endpush
+@endif
+
 <x-layouts.app :title="'Commande '.$order->reference" description="Confirmation de votre commande.">
     {{-- Le panier est vidé par le formulaire du panier uniquement : une commande directe
          depuis une fiche produit ne doit pas effacer les autres articles du panier. --}}

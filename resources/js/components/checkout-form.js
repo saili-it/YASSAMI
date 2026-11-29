@@ -7,6 +7,8 @@
  * color, quantity et validate() de la portée parente (portées Alpine fusionnées).
  * Le serveur valide, recalcule les prix, enregistre la commande et renvoie la page de confirmation.
  */
+import { track } from '../tracking';
+
 const CUSTOMER_KEY = 'yassami.customer.v1';
 
 function loadCustomer() {
@@ -22,6 +24,7 @@ export default (endpoint, { direct = false } = {}) => ({
     errors: {},
     globalErrors: [],
     submitting: false,
+    checkoutTracked: false,
 
     fieldError(name) {
         return this.errors[`customer.${name}`]?.[0] ?? null;
@@ -58,6 +61,17 @@ export default (endpoint, { direct = false } = {}) => ({
         }
 
         this.submitting = true;
+
+        // Une seule fois par formulaire (pas à chaque nouvel essai après une erreur de saisie).
+        if (!this.checkoutTracked) {
+            const items = this.lineItems();
+            track('InitiateCheckout', {
+                content_ids: items.map((i) => String(i.product_id)),
+                num_items: items.reduce((n, i) => n + i.quantity, 0),
+                value: direct ? this.lineTotal : this.$store.cart.subtotal,
+            });
+            this.checkoutTracked = true;
+        }
 
         try {
             localStorage.setItem(CUSTOMER_KEY, JSON.stringify(this.customer));
