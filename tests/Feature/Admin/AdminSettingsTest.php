@@ -115,8 +115,8 @@ class AdminSettingsTest extends TestCase
                 ->assertSessionHasErrors('meta_pixel_id');
         }
 
-        $this->put(route('admin.settings.update'), $this->payload(['meta_pixel_id' => ' 2556767548178043 ']))->assertSessionHasNoErrors();
-        $this->assertSame('2556767548178043', Setting::where('key', 'meta_pixel_id')->value('value'));
+        $this->put(route('admin.settings.update'), $this->payload(['meta_pixel_id' => ' 1677180357147477 ']))->assertSessionHasNoErrors();
+        $this->assertSame('1677180357147477', Setting::where('key', 'meta_pixel_id')->value('value'));
         $this->get(route('admin.settings.edit'))->assertSee('Actif');
 
         $this->put(route('admin.settings.update'), $this->payload(['meta_pixel_id' => '']))->assertSessionHasNoErrors();

@@ -50,7 +50,7 @@ class SettingsRequest extends FormRequest
             'whatsapp_number.regex' => 'Numéro WhatsApp marocain invalide. Exemples acceptés : 06 12 34 56 78 ou +212 6 12 34 56 78.',
             'contact_phone.regex' => 'Le téléphone ne peut contenir que des chiffres, des espaces et les caractères + ( ) . -',
             '*.url' => 'Saisissez une adresse complète commençant par https://',
-            'meta_pixel_id.regex' => 'L’identifiant Meta Pixel ne contient que des chiffres (ex. 2556767548178043).',
+            'meta_pixel_id.regex' => 'L’identifiant Meta Pixel ne contient que des chiffres (ex. 1677180357147477).',
         ];
     }
 

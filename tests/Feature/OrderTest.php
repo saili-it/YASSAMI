@@ -159,7 +159,7 @@ class OrderTest extends TestCase
 
     public function test_purchase_event_is_sent_on_the_confirmation_page_in_production(): void
     {
-        config(['yassami.meta_pixel_id' => '2556767548178043', 'yassami.delivery_fee' => '35']);
+        config(['yassami.meta_pixel_id' => '1677180357147477', 'yassami.delivery_fee' => '35']);
 
         $this->postJson(route('orders.store'), $this->payload())->assertCreated();
 

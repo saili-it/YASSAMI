@@ -120,7 +120,7 @@
                 <div class="mt-5 max-w-sm">
                     <label for="meta_pixel_id" class="field-label">Identifiant du pixel</label>
                     <input id="meta_pixel_id" name="meta_pixel_id" type="text" inputmode="numeric" maxlength="20"
-                           value="{{ old('meta_pixel_id', $values['meta_pixel_id']) }}" placeholder="Ex. 2556767548178043"
+                           value="{{ old('meta_pixel_id', $values['meta_pixel_id']) }}" placeholder="Ex. 1677180357147477"
                            @class(['field', 'field-invalid' => $errors->has('meta_pixel_id')])>
                     @error('meta_pixel_id')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
