@@ -35,6 +35,10 @@ return [
     // Chargé UNIQUEMENT en production, pour ne pas fausser les statistiques avec les tests.
     'meta_pixel_id' => env('YASSAMI_META_PIXEL_ID', '1677180357147477'),
 
+    // Vérification du domaine yassami.ma dans le Business Manager Meta (fourni par le client le 2026-12-14).
+    // Balise publique, affichée sur toutes les pages de la boutique (vide = non affichée).
+    'facebook_domain_verification' => env('YASSAMI_FACEBOOK_DOMAIN_VERIFICATION', '1h18vkwq6j8mpjbcvtpl8dyvqz7jx5'),
+
     'social' => array_filter([
         'instagram' => env('YASSAMI_INSTAGRAM_URL'),
         'facebook' => env('YASSAMI_FACEBOOK_URL'),

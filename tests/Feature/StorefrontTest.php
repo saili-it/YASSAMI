@@ -66,6 +66,16 @@ class StorefrontTest extends TestCase
             ->assertSee('Rupture de stock');
     }
 
+    public function test_facebook_domain_verification_tag_is_rendered(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('<meta name="facebook-domain-verification" content="1h18vkwq6j8mpjbcvtpl8dyvqz7jx5">', false);
+
+        config(['yassami.facebook_domain_verification' => '']);
+
+        $this->get('/')->assertOk()->assertDontSee('facebook-domain-verification', false);
+    }
+
     public function test_meta_pixel_is_loaded_only_in_production(): void
     {
         $product = $this->product('Legging Alpha', 300);
